@@ -5,7 +5,7 @@ type: software
 authors:
   - name: "VerifyHash"
     website: "https://verifyhash.com"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-10"
 license: MIT
 repository-code: "https://github.com/verifyhash/secp256k1-scalar-inv-282"
