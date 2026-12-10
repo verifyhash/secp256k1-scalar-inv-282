@@ -1,0 +1,39 @@
+{
+  "title": "secp256k1 scalar inversion (n - 2): a 282-operation addition chain (252 S + 30 M)",
+  "upload_type": "software",
+  "description": "<p>A constant-time Fermat addition chain for secp256k1 scalar inversion, x<sup>-1</sup> = x<sup>n-2</sup> mod n, with n = 0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141.</p><p>Length 282 = 252 S + 30 M. This ties the length of the best chain listed on additionchains.com (Brian Smith, 2026: 282 = 251 S + 31 M) and trades one multiplication for one squaring, so the weighted cost is lower for every S/M &lt; 1 (0.80 S + M: 231.60 vs 231.80; 0.92 S + M: 261.84 vs 261.92). Against mmcloughlin/addchain v0.4.0 (addchain search, default settings: 293 = 253 S + 40 M) it is 11 operations shorter, and 8 shorter than Brian Smith's 2017 chain (290). The chain is not proved optimal.</p><p>Contents: the chain in addchain-style notation (.acc), as an explicit step index list (chain_steps.txt), in the additionchains.com one-integer-per-line format, and a zero-dependency Python verifier (verify.py) that rebuilds the chain from 1, checks operation counts, the final exponent and peak live registers, and runs 100 modular inversion checks.</p>",
+  "creators": [
+    {
+      "name": "VerifyHash"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "addition chain",
+    "secp256k1",
+    "ECDSA",
+    "Bitcoin",
+    "scalar inversion",
+    "Fermat inversion",
+    "constant-time",
+    "elliptic curve cryptography"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://verifyhash.com/research/secp256k1-scalar-inv-282/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://additionchains.com/LargeChains.html",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/mmcloughlin/addchain",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "version": "1.0.0"
+}
