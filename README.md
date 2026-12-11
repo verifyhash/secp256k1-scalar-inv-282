@@ -15,7 +15,8 @@ n - 2 = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD036413F
 ## Summary
 
 - **Total operations:** **`282`** (`252` squarings + `30` multiplications)
-- **Same length as the best listed chain, lower weighted cost:** ties the 282-op chain listed on [`additionchains.com`](https://additionchains.com/LargeChains.html) (Brian Smith, Nov 2026, `251S + 31M`) and trades **1 multiplication for 1 squaring** (`252S + 30M`), so the weighted cost is strictly lower for **every `S/M < 1.00`** (equal at `S/M = 1.00`).
+- **Same length as the previous best listed chain, lower weighted cost:** ties the 282-op chain previously listed on [`additionchains.com`](https://additionchains.com/LargeChains.html) (Brian Smith, Nov 2026, `251S + 31M`) and trades **1 multiplication for 1 squaring** (`252S + 30M`), so the weighted cost is strictly lower for **every `S/M < 1.00`** (equal at `S/M = 1.00`).
+- **Listed:** since 10 December 2026 this chain is the one listed for secp256k1 scalar inversion at [`additionchains.com`](https://additionchains.com/LargeChains.html).
 - **Against `mmcloughlin/addchain` v0.4.0:** **`-11` ops shorter** (`282` vs `293 = 253S + 40M`), and `-8` ops shorter than Brian Smith's 2017 chain (`290`).
 - **Peak live registers:** **`14`** 256-bit registers in-place (`448 bytes` stack; `15` in pure SSA = `480 bytes`).
 - Neither chain is proved globally optimal.
@@ -38,7 +39,7 @@ Note: `libsecp256k1` (`secp256k1_modinv64`) and RustCrypto `k256` (`invert_odd_m
 - `secp256k1_scalar_inv_252s_30m.acc` — Human-readable `addchain`-style schedule (`double`, `shift`, `add`).
 - `chain_steps.txt` — Explicit 282-step strictly increasing index representation (`a[k] = a[i] + a[j]`, `a[0] = 1`).
 - `secp256k1-scalar-inverse-282.txt` — Strictly increasing one-integer-per-line format (`283` lines, `additionchains.com` format).
-- `compare.py` — Side-by-side check against the chain listed on `additionchains.com` (see below).
+- `compare.py` — Side-by-side check against Brian Smith's chain, previously listed on `additionchains.com` (see below).
 - `verify.py` — Zero-dependency Python verifier checking all three files from `{1}`, exact `(S, M)` counts, peak live registers, and 100 random 256-bit modular inverses (`inv(x) * x == 1 mod n`).
 
 ## Quick Verification
@@ -47,13 +48,13 @@ Note: `libsecp256k1` (`secp256k1_modinv64`) and RustCrypto `k256` (`invert_odd_m
 python3 verify.py
 ```
 
-## Compare with the listed chain
+## Compare with Brian Smith's chain
 
 ```bash
 python3 compare.py
 ```
 
-Downloads the chain listed on [`additionchains.com`](https://additionchains.com/LargeChains.html) (Brian Smith, 2026) and checks it and this repository's chain with the same rules: valid chain from 1, ends at `n - 2`, the same S/M counting, and 200 modular inverses each. It prints both lengths and costs side by side. To use a copy you downloaded yourself: `python3 compare.py <file>`. Zero dependencies.
+Downloads Brian Smith's chain (2026), which was listed on [`additionchains.com`](https://additionchains.com/LargeChains.html) before this one and is still served there, and checks it and this repository's chain with the same rules: valid chain from 1, ends at `n - 2`, the same S/M counting, and 200 modular inverses each. It prints both lengths and costs side by side. To use a copy you downloaded yourself: `python3 compare.py <file>`. Zero dependencies.
 
 ## Cite
 

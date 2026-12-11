@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Side-by-side check: this chain vs the secp256k1 scalar-inversion chain listed on
-https://additionchains.com/LargeChains.html (Brian Smith, 2026).
+"""Side-by-side check: this chain vs the secp256k1 scalar-inversion chain by Brian Smith (2026),
+listed on https://additionchains.com/LargeChains.html before this one and still served there.
 
 Both files are checked with the SAME rules:
   - starts at 1, strictly increasing, every entry is the sum of two earlier entries
@@ -8,7 +8,7 @@ Both files are checked with the SAME rules:
   - the last entry equals n - 2
   - evaluating the chain on 200 random x mod n gives the inverse (x * result == 1 mod n)
 
-Usage:  python3 compare.py                 # downloads the listed chain from additionchains.com
+Usage:  python3 compare.py                 # downloads Brian Smith's chain from additionchains.com
         python3 compare.py <local-file>    # or use a copy you downloaded yourself
 Zero dependencies (Python 3 standard library only).
 """
@@ -56,7 +56,7 @@ def main():
         listed_src = LISTED_URL
         with urllib.request.urlopen(LISTED_URL, timeout=30) as r:
             listed = r.read().decode()
-    rows = [("listed (additionchains.com)", parse(listed)), ("this repository", parse(open(OURS).read()))]
+    rows = [("Brian Smith (additionchains.com)", parse(listed)), ("this repository", parse(open(OURS).read()))]
     print(f"{'chain':28} {'length':>6} {'S':>4} {'M':>3} {'0.8S+M':>8} {'0.92S+M':>8}")
     res = []
     for label, a in rows:
@@ -64,8 +64,8 @@ def main():
         res.append((L, S, M))
         print(f"{label:28} {L:6} {S:4} {M:3} {0.8*S+M:8.2f} {0.92*S+M:8.2f}  valid, ends at n-2, 200/200 inverses OK")
     (L1, S1, M1), (L2, S2, M2) = res
-    print(f"\nlisted chain read from: {listed_src}")
-    print(f"same length: {L1 == L2}; 0.8S+M difference (listed - this): {(0.8*S1+M1) - (0.8*S2+M2):.2f}")
+    print(f"\nBrian Smith chain read from: {listed_src}")
+    print(f"same length: {L1 == L2}; 0.8S+M difference (Smith - this): {(0.8*S1+M1) - (0.8*S2+M2):.2f}")
 
 if __name__ == "__main__":
     main()
